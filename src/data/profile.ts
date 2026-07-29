@@ -5,7 +5,7 @@ export const profile = {
   location: 'Saudi Arabia',
   email: 'abdullah23fateel@gmail.com',
   phone: '+966 570 708 311',
-  linkedin: 'https://linkedin.com/in/abdullah-alfateel-2755a3294',
+  linkedin: 'https://www.linkedin.com/in/abdullah-alfateel',
   github: 'https://github.com/afateel2',
   cvPath: '/Abdullah_Alfateel_CS.pdf',
 }
@@ -26,7 +26,7 @@ export const skillGroups = [
   },
   {
     label: 'AI / ML',
-    items: ['scikit-learn', 'PyTorch', 'TensorFlow', 'OpenAI API', 'RAG pipelines', 'HuggingFace'],
+    items: ['scikit-learn', 'PyTorch', 'TensorFlow', 'Claude API', 'RAG pipelines', 'HuggingFace'],
   },
   {
     label: 'Data',

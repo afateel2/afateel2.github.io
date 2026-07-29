@@ -14,6 +14,9 @@ const screenshotImages: Record<string, string> = {
   'buildit-main.jpg': new URL('../assets/shots/buildit-main.jpg', import.meta.url).href,
   'roadsafety-home.jpg': new URL('../assets/shots/roadsafety-home.jpg', import.meta.url).href,
   'codvel-search.jpg': new URL('../assets/shots/codvel-search.jpg', import.meta.url).href,
+  'complyx-input.jpg': new URL('../assets/shots/complyx-input.jpg', import.meta.url).href,
+  'bookress-library.jpg': new URL('../assets/shots/bookress-library.jpg', import.meta.url).href,
+  'vocalclear-main.jpg': new URL('../assets/shots/vocalclear-main.jpg', import.meta.url).href,
 }
 
 export default function ProjectVisual({ visual }: { visual: Visual }) {
