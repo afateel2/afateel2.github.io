@@ -1,0 +1,6 @@
+# Never convert line endings inside binary files (core.autocrlf is on for this machine,
+# and a ReportLab PDF has no NUL bytes, so Git would otherwise treat it as text).
+*.pdf binary
+*.jpg binary
+*.png binary
+*.webp binary

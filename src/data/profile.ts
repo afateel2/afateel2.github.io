@@ -12,7 +12,7 @@ export const profile = {
 
 export const about = [
   'I graduated from KFUPM with a B.S. in Computer Science, Second Honor Distinction, GPA 3.48/4.0, with a senior-year specialisation in Data Science and Analytics.',
-  "My strongest work lives at the intersection of full-stack engineering and applied AI. I've shipped a production dashboard at Saudi Aramco, built a real-time EEG classifier running on embedded hardware, and built a self-hosted RAG system with no third-party AI dependency. Each one taught me something different about getting software to actually work outside a notebook.",
+  "My strongest work lives at the intersection of full-stack engineering and applied AI. I've shipped a production dashboard at Saudi Aramco, built a real-time EEG classifier running on embedded hardware, built a self-hosted RAG system with no third-party AI dependency, and built the codebase of Xposure, an agentic compliance system whose team won the Best Architecture award at IS CyberNext 2026. Each one taught me something different about getting software to actually work outside a notebook.",
 ]
 
 export const skillGroups = [
@@ -26,7 +26,7 @@ export const skillGroups = [
   },
   {
     label: 'AI / ML',
-    items: ['scikit-learn', 'PyTorch', 'TensorFlow', 'Claude API', 'RAG pipelines', 'HuggingFace'],
+    items: ['scikit-learn', 'PyTorch', 'TensorFlow', 'Claude API', 'RAG pipelines', 'LangGraph', 'HuggingFace'],
   },
   {
     label: 'Data',

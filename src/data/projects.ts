@@ -72,6 +72,29 @@ public void deleteWord(String s) throws WordNotFoundException {
     }
 }`
 
+// Excerpt from the capstone's real-time script (reference/legacy_scripts/realTime.py), timing
+// and print lines removed, one long line wrapped. Never pair this project with an accuracy figure.
+const eegRealtimeCode = `while True:
+    if board_shim.get_board_data_count() >= num_points:
+        raw_data = board_shim.get_board_data(num_points)
+        eeg_data = raw_data[eeg_channels]
+
+        # Preprocessing
+        filtered_data = np.array([apply_bandpass_filter(ch, fs=sampling_rate)
+                                  for ch in eeg_data])
+        interp_data = interpolate_channels(filtered_data)
+        interp_data = zscore_normalize(interp_data)
+        interp_data_epoch = interp_data[np.newaxis, :, :]
+
+        # Relax Vs Motor Imagery Prediction
+        prediction = pipelineRMI.predict(interp_data_epoch)
+
+        # Signal => Motor Imagery
+        if prediction[0] == 1:
+            prediction = pipeline.predict(interp_data_epoch)
+            cmd = map_dictionary.get(prediction[0], prediction[0])
+            ser.write(bytes([cmd]))`
+
 const plannerCode = `public class App extends Application {
     File courseOffering = new File("CourseOffering.csv");
     File degreePlan = new File("DegreePlanCSV.csv");
@@ -107,6 +130,25 @@ export const projects: Project[] = [
     visual: { type: 'screenshot', src: 'sail-dashboard.jpg', alt: 'SAIL analytics dashboard showing project status, NPV, and technology track breakdown (scrubbed demo data)' },
   },
   {
+    index: '17',
+    title: 'Xposure',
+    period: 'AgentX 2026 and IS CyberNext, team project',
+    tag: 'Agentic AI / compliance',
+    summary:
+      'An AI agent that watches Saudi regulators for new editions of a regulation, finds exactly which clauses changed, traces what each change touches inside an organization, and turns it into prioritized actions, with a human approving every step. Bilingual (Arabic RTL and English), with all model inference running locally.',
+    detail: [
+      'Team entry for AgentX 2026 (SAMI challenge), later nominated at IS CyberNext, where the team won the Best Architecture award. Built the application codebase: backend, agent pipeline, and bilingual interface.',
+      'Separated what code decides from what the model decides: clauses are aligned across editions by ID, then by multilingual embedding similarity in Qdrant, and the language model only labels changes that code already found. Priority, deadlines, and impact are computed in code, never by the model.',
+      'Orchestrated the pipeline as a LangGraph agent (ingest, diff, impact, prioritize, policy) with Postgres-checkpointed pauses for human review. Agent edits to company documents stay in a sandbox, are versioned as diffs, and can be undone, with every step recorded in an audit log.',
+      'Benchmarked four open-weight models on structured-output validity, accuracy, and latency, then ran the chosen model through a local Ollama server, since the challenge did not allow cloud LLM calls.',
+      'Ran end to end on NCA’s Essential Cybersecurity Controls (2018 and 2024 editions): 208 clause changes classified, with escalated actions sent as tasks to Odoo ERP and their status synced back.',
+    ],
+    stack: ['FastAPI', 'LangGraph', 'PostgreSQL', 'Qdrant', 'Ollama', 'Next.js', 'TypeScript', 'Odoo'],
+    metric: 'Best Architecture award, IS CyberNext 2026 (team)',
+    tracks: ['featured', 'ai-ml', 'swe'],
+    visual: { type: 'screenshot', src: 'xposure-change.jpg', alt: 'Xposure change detail: a new NCA ECC clause marked as detected by code and classified by the model, with the old and new clause text side by side' },
+  },
+  {
     index: '02',
     title: 'EEG-Controlled Prosthetic Arm',
     period: 'Senior Capstone',
@@ -116,20 +158,19 @@ export const projects: Project[] = [
     detail: [
       'Iterated across several feature representations, including raw-signal, band-power, and CSP (Common Spatial Pattern) features, and across several model families, before arriving at a hybrid feature extractor and a simpler model that performed best.',
       'Addressed class imbalance with SMOTE, then reduced dimensionality with PCA before final classification.',
-      'Final pipeline: an ensemble (Random Forest, XGBoost, KNN) reached approximately 72% accuracy on a 6-class IEEE benchmark dataset.',
+      'Final pipeline: an ensemble of Random Forest, XGBoost, and KNN for 6-class classification, trained on an IEEE benchmark EEG dataset.',
       'Designed a two-stage real-time architecture for deployment: a lightweight binary gatekeeper continuously checks for motor-imagery intent, only triggering the full 6-class classifier once intent is detected, which keeps compute load and false actuation low.',
       'Deployed on a Raspberry Pi against a MindRove EEG headset: Butterworth band-pass filtering, missing-channel interpolation, and z-score normalization feed the cascaded classifiers, with per-stage latency profiled live and the resulting command sent over serial to the prosthetic’s motors.',
     ],
     stack: ['Python', 'scikit-learn', 'XGBoost', 'MNE', 'imbalanced-learn', 'Raspberry Pi'],
-    metric: '~72% accuracy, 6-class IEEE benchmark',
     tracks: ['featured', 'ai-ml'],
-    visual: { type: 'chart', src: 'eeg-model-accuracy.png', alt: 'Bar chart comparing accuracy across the models tried during iteration' },
+    visual: { type: 'code', code: eegRealtimeCode, lang: 'python' },
   },
   {
     index: '03',
     title: 'Build-It',
     period: 'Team project (4–5 people)',
-    tag: 'Full-stack + LLM integration',
+    tag: 'Full-stack / community platform',
     summary:
       'A PC-building and community platform where users configure builds and get AI-estimated performance, alongside a social layer for sharing and discussing builds.',
     detail: [
@@ -138,7 +179,7 @@ export const projects: Project[] = [
       'Backend: Node.js, Express, MongoDB via Mongoose, Passport.js authentication.',
       'Delivered as part of a multi-person team using Git for version control throughout.',
     ],
-    stack: ['Node.js', 'Express', 'MongoDB', 'OpenAI API', 'Passport.js', 'Git'],
+    stack: ['Node.js', 'Express', 'MongoDB', 'Passport.js', 'Git'],
     repo: { url: 'https://github.com/Feras532/build-it', label: 'Team repository' },
     tracks: ['featured', 'swe'],
     visual: { type: 'screenshot', src: 'buildit-main.jpg', alt: 'Build-It landing page' },
@@ -171,12 +212,12 @@ export const projects: Project[] = [
     summary:
       'A self-hosted personal book library: a polished shelf for a digital collection, a security-hardened upload pipeline, and a custom-built in-app PDF reader with highlights, notes, translation, and reading-time tracking.',
     detail: [
-      'Full-stack single-user app: a React and TypeScript frontend over a FastAPI backend with SQLite, packaged with Docker Compose, covering shelf, series, collections, a stats dashboard, and full-text search across every book.',
+      'Full-stack single-user app: a React and TypeScript frontend over a FastAPI backend with SQLite, covering shelf, series, collections, a stats dashboard, and full-text search across every book.',
       'Built the in-app PDF reader from scratch rather than using PDF.js: pages are rendered server-side with PyMuPDF behind a transparent word-level text layer, giving text selection, five-color highlights, per-page notes, a generated table of contents, in-book search, and select-to-translate.',
       'Hardened the upload pipeline: an extension allow-list, magic-byte validation, ClamAV antivirus scanning, and a PDF structural-heuristics check, with files held in quarantine until they pass and never served from it.',
       'Auto-OCRs scanned PDFs that have no text layer so search and highlighting work on them too, and logs reading sessions to drive reading-pace stats and a daily reading-time goal with carry-forward.',
     ],
-    stack: ['FastAPI', 'React', 'TypeScript', 'SQLite', 'PyMuPDF', 'Docker'],
+    stack: ['FastAPI', 'React', 'TypeScript', 'SQLite', 'PyMuPDF', 'ClamAV'],
     repo: { url: 'https://github.com/afateel2/Bookress', label: 'Repository' },
     tracks: ['featured', 'swe'],
     visual: { type: 'screenshot', src: 'bookress-library.jpg', alt: 'Bookress library shelf with cover grid, status badges, and reading progress' },
@@ -237,16 +278,16 @@ export const projects: Project[] = [
   {
     index: '06',
     title: 'Smart Road Safety System',
-    period: 'AgentIQ Bootcamp, NITA',
+    period: 'IoT & AI Bootcamp, NITA',
     tag: 'IoT integration / edge deployment',
     summary:
       'A three-phase NITA program, run in collaboration with Cumulocity and PipeLogic, moving through Business, Technical, and Project stages and culminating in a team-built Road Safety System for intersection safety and emergency response coordination.',
     detail: [
       'As a team, built three coordinated pieces: real-time safety monitoring at intersections, automated accident detection with instant alerts, and a unified control center with dynamic routing for emergency services.',
-      'Owned the pedestrian safety and intersection monitoring piece: integrated a Sony camera on a Raspberry Pi into the PipeLogic detection pipeline, implemented real-time pedestrian counting and unsafe-crossing detection, and built a dashboard translating sensor data into actionable safety metrics.',
+      'Owned two pieces: connected a Sony camera and Raspberry Pi edge device to the Cumulocity and PipeLogic platforms (the detection itself ran on PipeLogic), and built the dashboard that turns the sensor data into safety metrics such as signal compliance, near-miss frequency, and pedestrian risk zones.',
       'Sensor and IoT data in this exercise was simulated, not live, as is standard for this kind of program setup.',
     ],
-    stack: ['Raspberry Pi', 'PipeLogic', 'Cumulocity', 'YOLO', 'OpenCV'],
+    stack: ['Raspberry Pi', 'Sony camera', 'PipeLogic', 'Cumulocity', 'Dashboards'],
     tracks: ['security'],
     visual: { type: 'screenshot', src: 'roadsafety-home.jpg', alt: 'Smart Road Safety System dashboard home' },
   },

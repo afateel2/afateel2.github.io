@@ -1,7 +1,6 @@
 import type { Visual } from '../data/projects'
 
 const chartImages: Record<string, string> = {
-  'eeg-model-accuracy.png': new URL('../assets/charts/eeg-model-accuracy.png', import.meta.url).href,
   'ai4i-eda.png': new URL('../assets/charts/ai4i-eda.png', import.meta.url).href,
   'uber-eda.png': new URL('../assets/charts/uber-eda.png', import.meta.url).href,
   'weather-forecast.png': new URL('../assets/charts/weather-forecast.png', import.meta.url).href,
@@ -17,6 +16,7 @@ const screenshotImages: Record<string, string> = {
   'complyx-input.jpg': new URL('../assets/shots/complyx-input.jpg', import.meta.url).href,
   'bookress-library.jpg': new URL('../assets/shots/bookress-library.jpg', import.meta.url).href,
   'vocalclear-main.jpg': new URL('../assets/shots/vocalclear-main.jpg', import.meta.url).href,
+  'xposure-change.jpg': new URL('../assets/shots/xposure-change.jpg', import.meta.url).href,
 }
 
 export default function ProjectVisual({ visual }: { visual: Visual }) {
